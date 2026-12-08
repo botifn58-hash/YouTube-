@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>YouTube Comment Assistant</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="YouTube Comment Assistant Startseite"><span class="brand-mark">▶</span><span>YouTube <b>Comment Assistant</b></span></a>
+    <div id="accountArea" class="account-area"><span id="accountLabel" class="muted">Nicht angemeldet</span><button id="loginButton" class="button button-google">Mit Google anmelden</button><button id="logoutButton" class="button button-quiet hidden">Abmelden</button></div>
+  </header>
+  <main class="page-shell">
+    <section id="welcomePanel" class="welcome-panel card">
+      <div class="welcome-copy"><span class="eyebrow">DEIN KANAL. DEINE ENTSCHEIDUNG.</span><h1>Kommentare, <span>bewusst</span> veröffentlicht.</h1><p>Behalte neue Uploads im Blick, bereite deine Antworten vor und veröffentliche sie erst nach deiner ausdrücklichen Bestätigung.</p><button id="welcomeLoginButton" class="button button-primary">Mit Google anmelden</button></div>
+      <div class="welcome-art" aria-hidden="true"><div class="play-disc">▶</div><div class="art-line line-one"></div><div class="art-line line-two"></div></div>
+    </section>
+    <section id="appPanel" class="app-layout hidden" aria-label="Comment Assistant">
+      <aside class="sidebar">
+        <section class="card side-card"><div class="section-heading"><div><span class="eyebrow">KANÄLE</span><h2>Beobachten</h2></div><span class="count-badge" id="channelCount">0</span></div>
+          <form id="searchForm" class="search-form"><label class="sr-only" for="channelSearch">YouTube-Kanal suchen</label><input id="channelSearch" type="search" placeholder="Kanal suchen …" maxlength="100"><button class="button button-primary search-button" type="submit" aria-label="Suchen">⌕</button></form>
+          <div id="searchResults" class="search-results hidden"></div><div id="trackedChannels" class="tracked-list"><p class="muted empty-message">Suche nach einem Kanal und füge ihn hinzu.</p></div>
+        </section>
+        <section class="card side-card templates-card"><div class="section-heading"><div><span class="eyebrow">SCHNELLANTWORTEN</span><h2>Vorlagen</h2></div></div>
+          <form id="templateForm" class="template-form"><input id="templateName" type="text" placeholder="Vorlagenname" maxlength="50" required><textarea id="templateText" rows="3" placeholder="Dein Kommentar …" maxlength="10000" required></textarea><button class="button button-secondary full-width" type="submit">Vorlage speichern</button></form><div id="templateList" class="template-list"></div>
+        </section>
+      </aside>
+      <section class="main-column">
+        <section class="card videos-card"><div class="section-heading video-heading"><div><span class="eyebrow">KANALÜBERSICHT</span><h2>Neueste Uploads</h2></div><div class="refresh-info"><span id="pollStatus" class="status-dot"></span><span id="lastChecked" class="muted">Aktualisierung alle 5 Minuten</span><button id="refreshButton" class="button button-quiet" type="button">Aktualisieren</button></div></div>
+          <div id="noticeArea" class="notice-area" aria-live="polite"></div><div id="videoGrid" class="video-grid"><div class="empty-state"><span class="empty-icon">◷</span><h3>Noch keine Videos</h3><p>Füge links einen Kanal hinzu, um aktuelle Uploads zu sehen.</p></div></div>
+        </section>
+        <section id="commentPanel" class="card comment-card"><div class="section-heading"><div><span class="eyebrow">DEIN ENTWURF</span><h2>Kommentar vorbereiten</h2></div><span id="selectedVideoLabel" class="muted">Wähle zuerst ein Video</span></div>
+          <label class="field-label" for="commentText">Kommentartext</label><textarea id="commentText" class="comment-input" rows="5" maxlength="10000" placeholder="Schreibe deinen Kommentar …" disabled></textarea>
+          <div class="comment-footer"><span id="commentCount" class="muted">0 / 10.000</span><p class="safety-note">Wird niemals ohne deinen Klick veröffentlicht.</p><button id="publishButton" class="button button-primary" type="button" disabled>Kommentar veröffentlichen</button></div>
+        </section>
+        <section class="card history-card"><div class="section-heading"><div><span class="eyebrow">DEINE AKTIVITÄT</span><h2>Kommentarverlauf</h2></div></div><div id="historyList" class="history-list"><p class="muted empty-message">Deine veröffentlichten Kommentare erscheinen hier.</p></div></section>
+      </section>
+    </section>
+    <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </main>
+  <footer class="footer"><span>Für deine eigenen YouTube-Aktivitäten</span><span>Veröffentlichen erfordert immer deine Bestätigung.</span></footer>
+</body>
+</html>
